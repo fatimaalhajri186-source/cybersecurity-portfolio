@@ -1,0 +1,102 @@
+[README.md](https://github.com/user-attachments/files/36861657/README.md)
+# Cybersecurity 101 — Offensive Security Training Path
+
+> Hands-on notes and walkthroughs from a self-paced offensive security training path (TryHackMe), covering exploitation fundamentals, web application security, and offensive tooling.
+
+![Status](https://img.shields.io/badge/status-educational-blue) ![Scope](https://img.shields.io/badge/scope-authorized%20labs%20only-green)
+
+---
+
+## ⚠️ Disclaimer
+
+All content in this repository was produced in **authorized, isolated lab environments** (TryHackMe AttackBox / local VMs). None of the techniques, scripts, or commands here were used against systems without explicit permission. This repo is for **educational and defensive purposes only** — do not use any of this against systems you do not own or do not have written authorization to test.
+
+Flags and lab-specific identifiers from TryHackMe rooms have been redacted/omitted in line with TryHackMe's content policy.
+
+---
+
+## 📖 Overview
+
+This repository documents a structured training path in ethical hacking and offensive security, organized into three core domains:
+
+1. **Exploitation Basics** — CVE exploitation, Metasploit fundamentals, Meterpreter post-exploitation
+2. **Web Hacking** — HTTP fundamentals, JavaScript security, SQL, Burp Suite, and the OWASP Top 10 (2021)
+3. **Offensive Security Tooling** — Hydra, Gobuster, shells, and SQLMap
+
+Each section pairs **theory** with a **practical lab walkthrough**, and where relevant, includes **detection/analysis** (YARA, Wireshark, logging) and **remediation** guidance — the goal being to understand both the attacker's and the defender's perspective.
+
+---
+
+## 🗂️ Contents
+
+### 1. Exploitation Basics
+- **CVE-2024-21413 (MonikerLink)** — Outlook Protected View bypass leading to NTLMv2 hash capture
+  - Theory, practical exploitation steps, YARA detection rule, Wireshark traffic analysis, remediation
+- **Metasploit Framework** — Introduction, module types, console workflow, search/use/set/run
+- **Metasploit Exploitation** — Port scanning, the Metasploit database, EternalBlue (MS17-010) walkthrough
+- **Meterpreter** — Post-exploitation: system enumeration, share enumeration, privilege escalation, credential harvesting
+- **TryHackMe "Blue"** — Full box walkthrough (recon → EternalBlue → privilege escalation → post-exploitation)
+
+### 2. Web Hacking
+- **Web Application Basics** — URL structure, HTTP requests/responses, methods, status codes, security headers
+- **JavaScript Essentials** — Core JS concepts, DOM interaction, minification/obfuscation, secure coding practices
+- **SQL Fundamentals** — Relational databases, CRUD, clauses, operators, functions
+- **Burp Suite Basics** — Proxy, Repeater, Intruder, Decoder, Comparer, practical intercept/replay examples
+- **OWASP Top 10 (2021)** — Practical walkthrough of:
+  - Broken Access Control (IDOR)
+  - Cryptographic Failures (SSRF-driven data exposure)
+  - Security Misconfiguration (debug console RCE)
+  - Injection (command injection)
+  - Broken Authentication
+  - Vulnerable & Outdated Components
+  - Authentication Logic Flaws
+  - Software & Data Integrity Failures (SRI, JWT "none" algorithm attack)
+  - Security Logging & Monitoring
+  - Server-Side Request Forgery (SSRF)
+
+### 3. Offensive Security Tooling
+- **Hydra** — Online brute-force attacks against SSH and HTTP login forms
+- **Gobuster** — Directory, virtual host, and DNS subdomain enumeration (with reporting templates)
+- **Shells** — Reverse/bind/web shells, TTY stabilization, detection & hardening
+- **SQLMap** — Automated SQL injection detection and exploitation, DVWA walkthrough
+
+---
+
+## 🛠️ Tools Covered
+
+`Metasploit` · `Meterpreter` · `Burp Suite` · `Hydra` · `Gobuster` · `SQLMap` · `Wireshark` · `YARA` · `Responder` · `Nmap`
+
+---
+
+## 🎯 Learning Outcomes
+
+- Read and interpret HTTP traffic and map it to common web vulnerabilities
+- Perform controlled exploitation with Metasploit/Meterpreter in isolated labs
+- Identify and exploit OWASP Top 10 vulnerability classes
+- Write basic detection rules (YARA) and analyze network captures (Wireshark)
+- Translate findings into actionable remediation recommendations
+
+---
+
+## 📌 Notes on Structure
+
+Each topic folder (if split into separate files) generally follows this pattern:
+
+```
+topic/
+├── theory.md        # Core concepts
+├── walkthrough.md    # Step-by-step practical exercise
+└── remediation.md    # Detection, mitigation, and defensive recommendations
+```
+
+---
+
+## 🙏 Acknowledgements
+
+Training content based on rooms and modules from **TryHackMe**, with additional reference material from community write-ups (e.g., CyferNest Sec's SQL Fundamentals walkthrough) and public YARA rules (Florian Roth).
+
+---
+
+## 📄 License
+
+This documentation is shared for educational purposes. Commands and payloads are illustrative examples from sanctioned lab environments — adapt responsibly and only within authorized scope.
